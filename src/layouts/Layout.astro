@@ -1,33 +1,44 @@
 ---
 import Navbar from "../components/Navbar.astro";
+import "../styles/scroll-animations.css";
 
 interface Props {
-	title: string;
+  title: string;
 }
 
 const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="es" class="scroll-smooth">
-	<head>
-		<meta charset="UTF-8" />
-		<meta
-			name="description"
-			content="Portfolio de Jhon Hernández aka Jhobahego - Desarrollador Full Stack"
-		/>
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<link
-			rel="stylesheet"
-			type="text/css"
-			href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
-		/>
-		<title>{title}</title>
-	</head>
-	<body class="bg-gray-50 dark:bg-gray-900">
-		<Navbar />
-		<slot />
-	</body>
+<html lang="es" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="description"
+      content="Portfolio de Jhon Hernández (Jhobahego) — Ingeniero de Sistemas, Desarrollador Full-Stack & Ingeniero de IA."
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#060714" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css"
+    />
+    <title>{title}</title>
+  </head>
+  <body
+    class="relative min-h-screen overflow-x-hidden bg-[#060714] font-sans text-slate-100 antialiased selection:bg-purple-500/40 selection:text-white"
+  >
+    <div class="cosmic-bg" aria-hidden="true"></div>
+    <Navbar />
+    <slot />
+  </body>
 </html>

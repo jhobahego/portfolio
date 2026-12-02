@@ -1,0 +1,520 @@
+/* ============================================================
+   Cosmic design system + CSS scroll-driven animations
+   (native equivalent of GSAP ScrollTrigger pin + scrub)
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+section[id].sz-track,
+.sz-track {
+  scroll-margin-top: 0;
+}
+
+body {
+  background-color: #060714;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Cosmic background ---------- */
+
+.cosmic-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -18%, rgba(124, 58, 237, 0.3), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 8%, rgba(34, 211, 238, 0.12), transparent 70%),
+    radial-gradient(ellipse 60% 55% at 6% 82%, rgba(99, 102, 241, 0.14), transparent 70%),
+    #060714;
+}
+
+.cosmic-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 34px 34px;
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 38%, #000 10%, transparent 78%);
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 38%, #000 10%, transparent 78%);
+}
+
+.cosmic-bg::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  width: 42rem;
+  height: 42rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.16), transparent 65%);
+  filter: blur(60px);
+}
+
+/* ---------- Typography helpers ---------- */
+
+.text-gradient {
+  background: linear-gradient(102deg, #f5e9ff 0%, #c084fc 34%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.kicker::before {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #a855f7);
+}
+
+/* ---------- Glass surfaces ---------- */
+
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.glass-strong {
+  background: rgba(9, 11, 30, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+/* ---------- Buttons ---------- */
+
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0.95rem 1.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(120deg, #7c3aed 0%, #a855f7 45%, #22d3ee 130%);
+  box-shadow: 0 14px 40px -12px rgba(168, 85, 247, 0.65);
+  transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 50px -12px rgba(168, 85, 247, 0.8);
+  filter: brightness(1.06);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 9999px;
+  padding: 0.95rem 1.7rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  transition: transform 220ms ease, border-color 220ms ease, background 220ms ease;
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(168, 85, 247, 0.1);
+}
+
+/* ============================================================
+   Navbar - Scroll-driven glass transition
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .nav-glass-scroll {
+      animation: navGlassScroll linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 140px;
+    }
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .nav-glass-scroll {
+    background-color: rgba(6, 7, 20, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+  }
+}
+
+@keyframes navGlassScroll {
+  from {
+    background-color: rgba(6, 7, 20, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    border-color: rgba(255, 255, 255, 0);
+    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  }
+  to {
+    background-color: rgba(6, 7, 20, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+  }
+}
+
+/* ============================================================
+   ScrollZoomStage - 1-at-a-time alternating pinned showcase
+   ============================================================ */
+
+.sz-track {
+  position: relative;
+}
+
+.sz-stage {
+  position: relative;
+}
+
+.sz-slide {
+  will-change: transform, opacity;
+}
+
+@media (min-width: 768px) {
+  .sz-track {
+    min-height: var(--sz-track-height, 580vh);
+    view-timeline-name: --sz;
+    view-timeline-axis: block;
+  }
+
+  .sz-stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .sz-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .sz-intro {
+      animation: szIntro linear both;
+      animation-timeline: --sz;
+      animation-range: contain 0% contain 14%;
+    }
+
+    .sz-slide {
+      animation: szSlide linear both;
+      animation-timeline: --sz;
+      animation-range: contain var(--sz-start, 12%) contain var(--sz-end, 28%);
+    }
+
+    .sz-cta {
+      animation: szCta linear both;
+      animation-timeline: --sz;
+      animation-range: contain 84% contain 98%;
+    }
+  }
+}
+
+/* Browsers without view-timeline: keep slides stacked cleanly in normal flow */
+@media (min-width: 768px) {
+  @supports not (animation-timeline: view()) {
+    .sz-track {
+      min-height: auto;
+    }
+
+    .sz-stage {
+      position: relative;
+      height: auto;
+      padding: 6rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+    }
+
+    .sz-layer {
+      position: static;
+      display: block;
+      width: 100%;
+    }
+  }
+}
+
+@keyframes szIntro {
+  0% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  55% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: scale(1);
+    filter: blur(0);
+  }
+  99% {
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transform: scale(1.08);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.08);
+    filter: blur(8px);
+  }
+}
+
+@keyframes szSlide {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, 32px, 0) scale(0.96);
+  }
+  1% {
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transform: translate3d(0, 30px, 0) scale(0.96);
+  }
+  18% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  99% {
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transform: translate3d(0, -30px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate3d(0, -32px, 0) scale(0.96);
+  }
+}
+
+@keyframes szCta {
+  0% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(32px) scale(0.95);
+  }
+  1% {
+    opacity: 0;
+    visibility: visible;
+    pointer-events: none;
+    transform: translateY(30px) scale(0.95);
+  }
+  55% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ============================================================
+   Project cards - scroll reveal
+   ============================================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .project-reveal {
+      animation: projectReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+
+@keyframes projectReveal {
+  from {
+    opacity: 0;
+    transform: translateY(48px) scale(0.97);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* ============================================================
+   Lightbox
+   ============================================================ */
+
+dialog.lightbox {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: 100vw;
+  max-height: 100vh;
+  overflow: visible;
+}
+
+dialog.lightbox::backdrop {
+  background: rgba(3, 4, 12, 0.86);
+  backdrop-filter: blur(10px);
+}
+
+dialog.lightbox[open] .lightbox-panel {
+  animation: lightboxIn 220ms ease-out both;
+}
+
+@keyframes lightboxIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* ============================================================
+   Contact form helpers
+   ============================================================ */
+
+.field {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.8rem 1rem;
+  color: #e2e8f0;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.field::placeholder {
+  color: #64748b;
+}
+
+.field:focus {
+  border-color: rgba(168, 85, 247, 0.6);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.18);
+}
+
+/* ============================================================
+   Reduced motion
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .nav-glass-scroll {
+    animation: none !important;
+    background-color: rgba(6, 7, 20, 0.88);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+  }
+
+  .sz-track {
+    min-height: auto !important;
+  }
+
+  .sz-stage {
+    position: relative !important;
+    height: auto !important;
+    padding: 5rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+  }
+
+  .sz-layer {
+    position: static !important;
+    display: block !important;
+    width: 100%;
+  }
+
+  .sz-slide,
+  .sz-intro,
+  .sz-cta,
+  .project-reveal,
+  .animate-float-slow,
+  .animate-float-medium {
+    animation: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

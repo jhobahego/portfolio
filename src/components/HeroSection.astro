@@ -1,0 +1,203 @@
+---
+import { Image } from "astro:assets";
+import TechIcon from "./TechIcon.astro";
+import profile from "../assets/portfolio/profile.jpg";
+
+const floatingTechs = [
+  {
+    icon: "Python",
+    label: "Python",
+    position: "left-1/2 -top-8 -translate-x-1/2 sm:-top-11",
+    animation: "animate-float-slow",
+    delay: "-1.8s",
+    tilt: "-rotate-3",
+    cardStyle:
+      "border-amber-400/45 bg-[#10162b]/80 shadow-[0_0_34px_-6px_rgba(245,158,11,0.45)]",
+    glowColor: "from-sky-500/25 via-transparent to-amber-400/25",
+  },
+  {
+    icon: "Gemini",
+    label: "Gemini",
+    position: "-left-4 top-12 sm:-left-12 sm:top-14",
+    animation: "animate-float-medium",
+    delay: "-0.4s",
+    tilt: "-rotate-6",
+    cardStyle:
+      "border-fuchsia-400/45 bg-[#150b2b]/80 shadow-[0_0_34px_-6px_rgba(217,70,239,0.5)]",
+    glowColor: "from-purple-500/30 via-transparent to-fuchsia-500/25",
+  },
+  {
+    icon: "Vue",
+    label: "Vue",
+    position: "-right-4 top-12 sm:-right-12 sm:top-14",
+    animation: "animate-float-slow",
+    delay: "-2.1s",
+    tilt: "rotate-6",
+    cardStyle:
+      "border-emerald-400/45 bg-[#071c19]/80 shadow-[0_0_34px_-6px_rgba(52,211,153,0.48)]",
+    glowColor: "from-emerald-400/30 via-transparent to-teal-500/20",
+  },
+  {
+    icon: "FastAPI",
+    label: "FastAPI",
+    position: "-left-4 bottom-8 sm:-left-12 sm:bottom-10",
+    animation: "animate-float-medium",
+    delay: "-1.2s",
+    tilt: "rotate-3",
+    cardStyle:
+      "border-teal-400/45 bg-[#071a1d]/80 shadow-[0_0_34px_-6px_rgba(20,184,166,0.5)]",
+    glowColor: "from-teal-400/30 via-transparent to-cyan-400/20",
+  },
+  {
+    icon: "TypeScript",
+    label: "TS",
+    position: "-right-4 bottom-6 sm:-right-12 sm:bottom-8",
+    animation: "animate-float-slow",
+    delay: "-3s",
+    tilt: "-rotate-6",
+    cardStyle:
+      "border-blue-400/45 bg-[#09152e]/80 shadow-[0_0_34px_-6px_rgba(59,130,246,0.55)]",
+    glowColor: "from-blue-500/30 via-transparent to-cyan-400/20",
+  },
+];
+---
+
+<section
+  id="home"
+  class="relative flex min-h-screen items-center overflow-hidden px-5 pb-24 pt-32 sm:px-8 lg:pt-36"
+>
+  <div
+    class="mx-auto grid w-full max-w-6xl items-center gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10"
+  >
+    <div class="text-center lg:text-left">
+      <p class="kicker justify-center lg:justify-start">Transformando ideas en</p>
+
+      <h1
+        class="mt-5 font-display text-[2.85rem] font-bold leading-[0.95] tracking-[-0.03em] sm:text-6xl lg:text-7xl"
+      >
+        <span class="block text-white">REALIDADES</span>
+        <span class="text-gradient block">DIGITALES</span>
+      </h1>
+
+      <p
+        class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg lg:mx-0"
+      >
+        Soy <strong class="font-semibold text-white">Jhon Hernández</strong>,
+        Ingeniero de Sistemas, Desarrollador Full-Stack e Ingeniero de IA.
+      </p>
+
+      <p
+        class="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-400 sm:text-base lg:mx-0"
+      >
+        Diseño y construyo productos digitales escalables que integran
+        arquitecturas backend sólidas, interfaces fluidas e inteligencia
+        artificial aplicada.
+      </p>
+
+      <div
+        class="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start"
+      >
+        <a href="#historia" class="btn-primary">
+          Ver mi historia
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            class="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M17 8l4 4m0 0l-4 4m4-4H3"
+            ></path>
+          </svg>
+        </a>
+        <a href="#trabajo" class="btn-ghost">Mira mi trabajo</a>
+      </div>
+
+      <div
+        class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-mono text-xs text-slate-500 lg:justify-start"
+      >
+        <span class="inline-flex items-center gap-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+          Disponible para nuevos retos
+        </span>
+        <span class="hidden h-4 w-px bg-white/10 sm:block"></span>
+        <span>Colombia · Remoto</span>
+      </div>
+    </div>
+
+    <div class="relative mx-auto h-[340px] w-[290px] sm:h-[440px] sm:w-[390px]">
+      <div
+        class="absolute -inset-12 animate-glow-pulse rounded-full bg-gradient-to-tr from-purple-600/35 via-fuchsia-500/15 to-cyan-400/30 blur-3xl"
+        aria-hidden="true"
+      >
+      </div>
+
+      <div
+        class="absolute inset-0 rounded-[2.2rem] border border-white/15 bg-white/[0.04] p-2 shadow-2xl shadow-purple-950/50 backdrop-blur-md"
+      >
+        <div class="relative h-full w-full overflow-hidden rounded-[1.7rem]">
+          <Image
+            src={profile}
+            alt="Retrato de Jhon Hernández"
+            widths={[290, 390, 560]}
+            sizes="(min-width: 640px) 390px, 290px"
+            class="h-full w-full object-cover"
+            loading="eager"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060714]/80 via-transparent to-[#060714]/30"
+          >
+          </div>
+          <div
+            class="pointer-events-none absolute inset-0 shadow-[inset_0_0_48px_12px_rgba(6,7,20,0.72)]"
+          >
+          </div>
+        </div>
+      </div>
+
+      {
+        floatingTechs.map((tech) => (
+          <div class:list={["pointer-events-none absolute z-10", tech.position]}>
+            <div class={tech.animation} style={`animation-delay: ${tech.delay}`}>
+              <div
+                class:list={[
+                  "relative flex h-20 w-20 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-2xl border backdrop-blur-xl sm:h-28 sm:w-28 sm:gap-2 lg:h-[7.5rem] lg:w-[7.5rem]",
+                  tech.tilt,
+                  tech.cardStyle,
+                ]}
+              >
+                <div
+                  class:list={[
+                    "pointer-events-none absolute inset-0 bg-gradient-to-br opacity-75",
+                    tech.glowColor,
+                  ]}
+                  aria-hidden="true"
+                />
+                <TechIcon
+                  name={tech.icon}
+                  class="relative z-10 h-9 w-9 sm:h-12 sm:w-12 [&>svg]:h-full [&>svg]:w-full"
+                />
+                <span class="relative z-10 font-mono text-[11px] font-medium tracking-tight text-slate-100 sm:text-xs">
+                  {tech.label}
+                </span>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <a
+    href="#historia"
+    class="absolute bottom-7 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.3em] text-slate-500 transition hover:text-slate-300 md:flex"
+    aria-label="Desplazarse a mi historia"
+  >
+    Scroll
+    <span class="h-8 w-px bg-gradient-to-b from-purple-400/70 to-transparent"></span>
+  </a>
+</section>
