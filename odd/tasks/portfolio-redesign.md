@@ -49,6 +49,13 @@ Source plan: `/home/jhobadev/.gemini/antigravity-cli/brain/f7b62d36-e9e2-4a4b-ba
   - `#projects`: all 5 cards (`InvestiFlow`, `Zombie Game`, `TyperMaster`, `ChatPDF`, `Todo App TS`) reach `opacity: 1.00`.
   - Mobile (`430x932`): `scrollWidth === 430 === innerWidth` (no horizontal overflow).
   - Work-unit commit 1 (assets): `c605a44` (`feat(assets): add CV, blurred diploma, GitHub and project captures`).
+  - Work-unit commit 2 (UI v2): `ae1461e` (`feat(ui): redesign portfolio with CSS scroll-driven stages, Hero and projects`).
+
+### V3 Feedback Refinements (Branch: `feat/portfolio-redesign`)
+
+- [x] **T-V3-1** *(Route: delegated writer)* Upgrade `TechIcon.astro` (`Python` two-tone, `Gemini` 4-stop gradient, `FastAPI` crisp emblem) and refine Hero tech tiles in `HeroSection.astro`; convert `Navbar.astro` + `scroll-animations.css` to a subtle full-width edge bar with gradual scroll-driven blur (`0px -> 320px`, `blur(10px)`).
+- [x] **T-V3-2** *(Route: delegated writer)* Remove translucent card container around images in `ScrollZoomStage.astro`, add staggered smooth scroll transitions for `.sz-slide-media` and `.sz-slide-copy` in `scroll-animations.css`, and fix `LightboxModal.astro` purple `::selection` tint on rapid arrow clicks (`select-none` + `draggable="false"`).
+- [x] **T-V3-3** *(Route: parent verification + headless Chrome CDP)* Re-run `npm run build` (`3.48s`, 33 WebP images) and headless Chrome CDP checks: gradual navbar blur (`0` -> `5px`/`0.28` -> `10px`/`0.56` -> `0` on reverse), symmetric `.sz-slide-media`/`.sz-slide-copy` transitions forward & reverse, rapid 5x mouse clicks on `#lightbox-next` (`selectionText: ""`, `userSelect: "none"`, no purple tint), and `430x932` mobile (`scrollWidth === 430`).
 
 ## Verification Evidence
 

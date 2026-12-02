@@ -1,11 +1,11 @@
 <dialog
   id="lightbox"
-  class="lightbox fixed inset-0 m-0 h-full w-full max-h-none max-w-none"
+  class="lightbox fixed inset-0 m-0 h-full w-full max-h-none max-w-none select-none"
   aria-label="Visor de imágenes del portfolio"
 >
   <div
     id="lightbox-backdrop"
-    class="flex min-h-full w-full items-center justify-center p-4 sm:p-8"
+    class="flex min-h-full w-full select-none items-center justify-center p-4 sm:p-8"
   >
     <div
       class="lightbox-panel flex max-h-[92vh] w-[min(94vw,1120px)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0e23]/95 shadow-2xl shadow-black/60"
@@ -50,7 +50,7 @@
         <button
           id="lightbox-prev"
           type="button"
-          class="absolute left-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-[#060714]/70 text-slate-200 backdrop-blur transition hover:bg-purple-600/70 hover:text-white sm:left-4"
+          class="absolute left-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 select-none place-items-center rounded-full border border-white/10 bg-[#060714]/70 text-slate-200 backdrop-blur transition hover:bg-purple-600/70 hover:text-white sm:left-4"
           aria-label="Imagen anterior"
         >
           <svg
@@ -72,13 +72,14 @@
           id="lightbox-image"
           src=""
           alt=""
-          class="max-h-[72vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+          draggable="false"
+          class="pointer-events-none max-h-[72vh] w-auto max-w-full select-none rounded-lg object-contain shadow-2xl"
         />
 
         <button
           id="lightbox-next"
           type="button"
-          class="absolute right-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-white/10 bg-[#060714]/70 text-slate-200 backdrop-blur transition hover:bg-purple-600/70 hover:text-white sm:right-4"
+          class="absolute right-2 top-1/2 z-10 grid h-10 w-10 -translate-y-1/2 select-none place-items-center rounded-full border border-white/10 bg-[#060714]/70 text-slate-200 backdrop-blur transition hover:bg-purple-600/70 hover:text-white sm:right-4"
           aria-label="Imagen siguiente"
         >
           <svg

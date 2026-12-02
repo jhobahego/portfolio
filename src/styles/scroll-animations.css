@@ -165,35 +165,38 @@ body {
     .nav-glass-scroll {
       animation: navGlassScroll linear both;
       animation-timeline: scroll(root block);
-      animation-range: 0px 140px;
+      animation-range: 0px 320px;
     }
   }
 }
 
 @supports not (animation-timeline: scroll()) {
   .nav-glass-scroll {
-    background-color: rgba(6, 7, 20, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+    background-color: rgba(6, 7, 20, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
   }
 }
 
 @keyframes navGlassScroll {
-  from {
+  0% {
     background-color: rgba(6, 7, 20, 0);
     backdrop-filter: blur(0px);
     -webkit-backdrop-filter: blur(0px);
-    border-color: rgba(255, 255, 255, 0);
-    box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+    border-bottom-color: transparent;
   }
-  to {
-    background-color: rgba(6, 7, 20, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+  45% {
+    background-color: rgba(6, 7, 20, 0.28);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border-bottom-color: rgba(255, 255, 255, 0.04);
+  }
+  100% {
+    background-color: rgba(6, 7, 20, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
   }
 }
 
@@ -209,7 +212,8 @@ body {
   position: relative;
 }
 
-.sz-slide {
+.sz-slide-media,
+.sz-slide-copy {
   will-change: transform, opacity;
 }
 
@@ -250,7 +254,19 @@ body {
     .sz-slide {
       animation: szSlide linear both;
       animation-timeline: --sz;
-      animation-range: contain var(--sz-start, 12%) contain var(--sz-end, 28%);
+      animation-range: contain var(--sz-start, 10%) contain var(--sz-end, 38%);
+    }
+
+    .sz-slide-media {
+      animation: szSlideMedia linear both;
+      animation-timeline: --sz;
+      animation-range: contain var(--sz-start, 10%) contain var(--sz-end, 38%);
+    }
+
+    .sz-slide-copy {
+      animation: szSlideCopy linear both;
+      animation-timeline: --sz;
+      animation-range: contain var(--sz-start, 10%) contain var(--sz-end, 38%);
     }
 
     .sz-cta {
@@ -281,6 +297,16 @@ body {
       position: static;
       display: block;
       width: 100%;
+    }
+
+    .sz-slide,
+    .sz-slide-media,
+    .sz-slide-copy {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: none;
+      filter: none;
     }
   }
 }
@@ -318,40 +344,76 @@ body {
 
 @keyframes szSlide {
   0% {
-    opacity: 0;
     visibility: hidden;
     pointer-events: none;
-    transform: translate3d(0, 32px, 0) scale(0.96);
   }
   1% {
-    opacity: 0;
     visibility: visible;
     pointer-events: none;
-    transform: translate3d(0, 30px, 0) scale(0.96);
   }
-  18% {
-    opacity: 1;
+  12% {
     visibility: visible;
     pointer-events: auto;
-    transform: translate3d(0, 0, 0) scale(1);
   }
-  82% {
-    opacity: 1;
+  88% {
     visibility: visible;
     pointer-events: auto;
-    transform: translate3d(0, 0, 0) scale(1);
   }
   99% {
-    opacity: 0;
     visibility: visible;
     pointer-events: none;
-    transform: translate3d(0, -30px, 0) scale(0.96);
+  }
+  100% {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+@keyframes szSlideMedia {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 56px, 0) scale(0.9);
+    filter: blur(6px);
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(0, 6px, 0) scale(0.99);
+    filter: blur(0);
+  }
+  70% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0) scale(1.015);
+    filter: blur(0);
   }
   100% {
     opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transform: translate3d(0, -32px, 0) scale(0.96);
+    transform: translate3d(0, -48px, 0) scale(0.93);
+    filter: blur(6px);
+  }
+}
+
+@keyframes szSlideCopy {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translate3d(var(--sz-copy-x, 28px), 24px, 0);
+    filter: blur(5px);
+  }
+  36% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+  68% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    filter: blur(0);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -28px, 0);
+    filter: blur(4px);
   }
 }
 
@@ -422,6 +484,12 @@ dialog.lightbox {
   overflow: visible;
 }
 
+dialog.lightbox,
+dialog.lightbox * {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 dialog.lightbox::backdrop {
   background: rgba(3, 4, 12, 0.86);
   backdrop-filter: blur(10px);
@@ -478,11 +546,10 @@ dialog.lightbox[open] .lightbox-panel {
 
   .nav-glass-scroll {
     animation: none !important;
-    background-color: rgba(6, 7, 20, 0.88);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border-color: rgba(255, 255, 255, 0.14);
-    box-shadow: 0 14px 36px -10px rgba(0, 0, 0, 0.65);
+    background-color: rgba(6, 7, 20, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
   }
 
   .sz-track {
@@ -505,6 +572,8 @@ dialog.lightbox[open] .lightbox-panel {
   }
 
   .sz-slide,
+  .sz-slide-media,
+  .sz-slide-copy,
   .sz-intro,
   .sz-cta,
   .project-reveal,
