@@ -248,7 +248,7 @@ body {
     .sz-intro {
       animation: szIntro linear both;
       animation-timeline: --sz;
-      animation-range: contain 0% contain 14%;
+      animation-range: contain 0% contain 10%;
     }
 
     .sz-slide {
@@ -272,7 +272,7 @@ body {
     .sz-cta {
       animation: szCta linear both;
       animation-timeline: --sz;
-      animation-range: contain 84% contain 98%;
+      animation-range: contain 87% contain 98%;
     }
   }
 }
@@ -351,11 +351,11 @@ body {
     visibility: visible;
     pointer-events: none;
   }
-  12% {
+  10% {
     visibility: visible;
     pointer-events: auto;
   }
-  88% {
+  90% {
     visibility: visible;
     pointer-events: auto;
   }
@@ -375,14 +375,14 @@ body {
     transform: translate3d(0, 56px, 0) scale(0.9);
     filter: blur(6px);
   }
-  30% {
+  18% {
     opacity: 1;
-    transform: translate3d(0, 6px, 0) scale(0.99);
+    transform: translate3d(0, 4px, 0) scale(0.995);
     filter: blur(0);
   }
-  70% {
+  82% {
     opacity: 1;
-    transform: translate3d(0, -8px, 0) scale(1.015);
+    transform: translate3d(0, -6px, 0) scale(1.015);
     filter: blur(0);
   }
   100% {
@@ -394,17 +394,17 @@ body {
 
 @keyframes szSlideCopy {
   0%,
-  10% {
+  6% {
     opacity: 0;
     transform: translate3d(var(--sz-copy-x, 28px), 24px, 0);
     filter: blur(5px);
   }
-  36% {
+  24% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     filter: blur(0);
   }
-  68% {
+  80% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     filter: blur(0);

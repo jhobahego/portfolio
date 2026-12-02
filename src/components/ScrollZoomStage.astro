@@ -43,16 +43,16 @@ const prepared = await Promise.all(
   slides.map(async (slide) => ({
     ...slide,
     lightbox: (
-      await getImage({ src: slide.src, width: 1400, format: "webp" })
+      await getImage({ src: slide.src, width: 1800, format: "webp" })
     ).src,
   })),
 );
 
 const count = prepared.length;
-const windowStart = 10;
+const windowStart = 8;
 const windowEnd = 88;
 const totalSpan = windowEnd - windowStart;
-const slideDuration = count <= 1 ? totalSpan : Math.min(28, totalSpan / count + 8);
+const slideDuration = count <= 1 ? totalSpan : Math.min(24, totalSpan / count + 2.5);
 const stride = count > 1 ? (totalSpan - slideDuration) / (count - 1) : 0;
 const totalLabel = String(count).padStart(2, "0");
 ---
@@ -97,8 +97,8 @@ const totalLabel = String(count).padStart(2, "0");
             class="sz-layer sz-slide"
             style={`--sz-start: ${start}%; --sz-end: ${end}%;`}
           >
-            <div class="mx-auto grid w-full max-w-6xl items-center gap-6 px-6 md:grid-cols-12 md:pt-12 lg:gap-12">
-              <div class:list={["sz-slide-media flex justify-center md:col-span-7", isOdd && "md:order-2"]}>
+            <div class="mx-auto grid w-full max-w-7xl items-center gap-6 px-6 md:grid-cols-12 md:pt-8 lg:gap-10">
+              <div class:list={["sz-slide-media flex justify-center md:col-span-7 lg:col-span-8", isOdd && "md:order-2"]}>
                 <button
                   type="button"
                   class="group relative mx-auto inline-flex w-fit cursor-zoom-in items-center justify-center overflow-hidden rounded-xl shadow-[0_24px_70px_-15px_rgba(0,0,0,0.85)] ring-1 ring-white/10 transition duration-300 hover:ring-purple-400/50"
@@ -109,9 +109,9 @@ const totalLabel = String(count).padStart(2, "0");
                   <Image
                     src={slide.src}
                     alt={slide.alt}
-                    widths={[480, 900, 1280]}
-                    sizes="(min-width: 1024px) 58vw, (min-width: 768px) 55vw, 92vw"
-                    class="block max-h-[68vh] w-auto max-w-full object-contain transition duration-500 group-hover:scale-[1.015] lg:max-h-[78vh]"
+                    widths={[640, 1100, 1600]}
+                    sizes="(min-width: 1024px) 62vw, (min-width: 768px) 58vw, 94vw"
+                    class="block max-h-[74vh] w-auto max-w-full object-contain transition duration-500 group-hover:scale-[1.015] md:max-h-[82vh] lg:max-h-[86vh]"
                     loading="lazy"
                   />
                   <span
@@ -137,7 +137,7 @@ const totalLabel = String(count).padStart(2, "0");
               </div>
 
               <div
-                class:list={["sz-slide-copy md:col-span-5", isOdd && "md:order-1"]}
+                class:list={["sz-slide-copy md:col-span-5 lg:col-span-4", isOdd && "md:order-1"]}
                 style={`--sz-copy-x: ${isOdd ? "-28px" : "28px"};`}
               >
                 <div class="flex flex-wrap items-center gap-3">
