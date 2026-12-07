@@ -212,7 +212,6 @@ body {
   position: relative;
 }
 
-.sz-slide-media,
 .sz-slide-copy {
   will-change: transform, opacity;
 }
@@ -372,44 +371,44 @@ body {
 @keyframes szSlideMedia {
   0% {
     opacity: 0;
-    transform: translate3d(0, 56px, 0) scale(0.9);
+    transform: translate3d(0, 72px, 0) scale(0.86);
     filter: blur(6px);
   }
-  18% {
+  28% {
     opacity: 1;
-    transform: translate3d(0, 4px, 0) scale(0.995);
+    transform: translate3d(0, 0, 0) scale(1);
     filter: blur(0);
   }
-  82% {
+  74% {
     opacity: 1;
-    transform: translate3d(0, -6px, 0) scale(1.015);
+    transform: translate3d(0, 0, 0) scale(1);
     filter: blur(0);
   }
   100% {
     opacity: 0;
-    transform: translate3d(0, -48px, 0) scale(0.93);
+    transform: translate3d(0, -56px, 0) scale(0.9);
     filter: blur(6px);
   }
 }
 
 @keyframes szSlideCopy {
   0%,
-  6% {
+  8% {
     opacity: 0;
-    transform: translate3d(var(--sz-copy-x, 28px), 24px, 0);
+    transform: translate3d(var(--sz-copy-x, 28px), 28px, 0);
     filter: blur(5px);
   }
-  24% {
+  32% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     filter: blur(0);
   }
-  80% {
+  72% {
     opacity: 1;
     transform: translate3d(0, 0, 0);
     filter: blur(0);
   }
-  96%,
+  94%,
   100% {
     opacity: 0;
     transform: translate3d(0, -28px, 0);

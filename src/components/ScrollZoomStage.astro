@@ -43,7 +43,11 @@ const prepared = await Promise.all(
   slides.map(async (slide) => ({
     ...slide,
     lightbox: (
-      await getImage({ src: slide.src, width: 1800, format: "webp" })
+      await getImage({
+        src: slide.src,
+        width: Math.min(1800, slide.src.width),
+        format: "png",
+      })
     ).src,
   })),
 );
@@ -52,7 +56,7 @@ const count = prepared.length;
 const windowStart = 8;
 const windowEnd = 88;
 const totalSpan = windowEnd - windowStart;
-const slideDuration = count <= 1 ? totalSpan : Math.min(24, totalSpan / count + 2.5);
+const slideDuration = count <= 1 ? totalSpan : Math.min(25, totalSpan / count + 4);
 const stride = count > 1 ? (totalSpan - slideDuration) / (count - 1) : 0;
 const totalLabel = String(count).padStart(2, "0");
 ---
@@ -109,9 +113,8 @@ const totalLabel = String(count).padStart(2, "0");
                   <Image
                     src={slide.src}
                     alt={slide.alt}
-                    widths={[640, 1100, 1600]}
-                    sizes="(min-width: 1024px) 62vw, (min-width: 768px) 58vw, 94vw"
-                    class="block max-h-[74vh] w-auto max-w-full object-contain transition duration-500 group-hover:scale-[1.015] md:max-h-[82vh] lg:max-h-[86vh]"
+                    format="png"
+                    class="block max-h-[74vh] w-auto max-w-full object-contain md:max-h-[82vh] lg:max-h-[86vh]"
                     loading="lazy"
                   />
                   <span
