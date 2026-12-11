@@ -1,5 +1,6 @@
 ---
 import { Image, getImage } from "astro:assets";
+import TechIcon from "./TechIcon.astro";
 
 export interface StageSlide {
   src: ImageMetadata;
@@ -19,6 +20,12 @@ interface Props {
   slides: StageSlide[];
   trackHeight?: string;
   variant?: "portrait" | "landscape";
+  headingLevel?: "h2" | "h3";
+  technologies?: string[];
+  ctaHeading?: string;
+  ctaNote?: string;
+  nextHref?: string;
+  nextLabel?: string;
   cta: {
     label: string;
     href: string;
@@ -36,8 +43,27 @@ const {
   slides,
   trackHeight = "580vh",
   variant = "landscape",
+  headingLevel = "h2",
+  technologies = [],
+  ctaHeading,
+  ctaNote,
+  nextHref,
+  nextLabel,
   cta,
 } = Astro.props;
+
+const IntroHeading = headingLevel;
+const SlideHeading = headingLevel === "h2" ? "h3" : "h4";
+const resolvedCtaHeading =
+  ctaHeading ??
+  (variant === "portrait"
+    ? "Respaldo académico y profesional completo"
+    : "Código y entregas verificables");
+const resolvedCtaNote =
+  ctaNote ??
+  (variant === "portrait"
+    ? "Documento oficial · Cédula protegida"
+    : "Evidencia real de actividad y repositorios");
 
 const prepared = await Promise.all(
   slides.map(async (slide) => ({
@@ -56,7 +82,7 @@ const count = prepared.length;
 const windowStart = 8;
 const windowEnd = 88;
 const totalSpan = windowEnd - windowStart;
-const slideDuration = count <= 1 ? totalSpan : Math.min(25, totalSpan / count + 4);
+const slideDuration = count <= 1 ? totalSpan : Math.min(32, totalSpan / count + 4);
 const stride = count > 1 ? (totalSpan - slideDuration) / (count - 1) : 0;
 const totalLabel = String(count).padStart(2, "0");
 ---
@@ -66,20 +92,37 @@ const totalLabel = String(count).padStart(2, "0");
   class="sz-track"
   style={`--sz-track-height: ${trackHeight};`}
 >
-  <div class="sz-stage space-y-16 py-24 md:space-y-0 md:py-0">
+  <div
+    class:list={[
+      "sz-stage space-y-16 md:space-y-0 md:py-0",
+      headingLevel === "h3" ? "border-t border-white/[0.06] py-16" : "py-24",
+    ]}
+  >
     <div class="sz-layer sz-intro px-5 text-center">
       <div class="mx-auto max-w-3xl">
         <p class="kicker justify-center">{index} — {eyebrow}</p>
-        <h2
+        <IntroHeading
           class="mt-4 font-display text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl lg:text-6xl"
         >
           {title}
-        </h2>
+        </IntroHeading>
         <p
           class="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-400 sm:text-base"
         >
           {description}
         </p>
+        {
+          technologies.length > 0 && (
+            <div class="mt-6 flex flex-wrap items-center justify-center gap-2">
+              {technologies.map((tech) => (
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs font-medium text-slate-200 backdrop-blur-md">
+                  <TechIcon name={tech} class="h-3.5 w-3.5" />
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )
+        }
         <p
           class="mt-8 hidden items-center justify-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-purple-300/80 md:inline-flex"
         >
@@ -153,9 +196,9 @@ const totalLabel = String(count).padStart(2, "0");
                   </span>
                 </div>
 
-                <h3 class="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl lg:text-4xl">
+                <SlideHeading class="mt-4 font-display text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl lg:text-4xl">
                   {slide.title}
-                </h3>
+                </SlideHeading>
 
                 <p class="mt-4 text-sm leading-relaxed text-slate-300 sm:text-base">
                   {slide.summary}
@@ -182,14 +225,12 @@ const totalLabel = String(count).padStart(2, "0");
     <div class="sz-layer sz-cta px-5">
       <div class="mx-auto flex max-w-xl flex-col items-center text-center">
         <p class="kicker justify-center">{index} — {eyebrow}</p>
-        <h3
+        <SlideHeading
           class="mt-3 font-display text-2xl font-bold tracking-[-0.03em] text-white sm:text-3xl"
         >
-          {variant === "portrait"
-            ? "Respaldo académico y profesional completo"
-            : "Código y entregas verificables"}
-        </h3>
-        <div class="mt-6">
+          {resolvedCtaHeading}
+        </SlideHeading>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href={cta.href}
             class="btn-primary"
@@ -232,11 +273,16 @@ const totalLabel = String(count).padStart(2, "0");
               )
             }
           </a>
+          {
+            nextHref && nextLabel && (
+              <a href={nextHref} class="btn-ghost">
+                {nextLabel}
+              </a>
+            )
+          }
         </div>
         <p class="mt-3 font-mono text-xs text-slate-500">
-          {variant === "portrait"
-            ? "Documento oficial · Cédula protegida"
-            : "Evidencia real de actividad y repositorios"}
+          {resolvedCtaNote}
         </p>
       </div>
     </div>
