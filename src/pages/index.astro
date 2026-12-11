@@ -2,8 +2,30 @@
 import Layout from "../layouts/Layout.astro";
 import HeroSection from "../components/HeroSection.astro";
 import ScrollZoomStage from "../components/ScrollZoomStage.astro";
-import ProjectCard from "../components/ProjectCard.astro";
+import TechIcon from "../components/TechIcon.astro";
 import LightboxModal from "../components/LightboxModal.astro";
+
+import investiflowDashboard from "../assets/portfolio/projects/investiflow-dashboard.png";
+import investiflowBoard from "../assets/portfolio/projects/investiflow-board.png";
+import investiflowEditor from "../assets/portfolio/projects/investiflow-editor.png";
+import investiflowChat from "../assets/portfolio/projects/investiflow-chat.png";
+
+import zombieStart from "../assets/portfolio/projects/zombie-game-start.png";
+import zombieScene1 from "../assets/portfolio/projects/zombie-game-scene-1.png";
+import zombieTurn2 from "../assets/portfolio/projects/zombie-game-turn-2.png";
+
+import typerHistory from "../assets/portfolio/projects/typermaster-history.png";
+import typerSettings from "../assets/portfolio/projects/typermaster-settings.png";
+import typerTyping from "../assets/portfolio/projects/typermaster-typing.png";
+import typerResults from "../assets/portfolio/projects/typermaster-results.png";
+
+import chatPdfLanding from "../assets/portfolio/projects/chat-pdf-landing.png";
+import chatPdfUpload from "../assets/portfolio/projects/chat-pdf-upload.png";
+import chatPdfChat from "../assets/portfolio/projects/chat-pdf-chat.png";
+
+import todoAuth from "../assets/portfolio/projects/todo-app-auth.png";
+import todoList from "../assets/portfolio/projects/todo-app-list.png";
+import todoFilters from "../assets/portfolio/projects/todo-app-filters.png";
 
 import cvPage1 from "../assets/portfolio/cv-page-1.png";
 import cvPage2 from "../assets/portfolio/cv-page-2.png";
@@ -139,65 +161,332 @@ const githubSlides = [
   },
 ];
 
-const projects = [
+const projectStages = [
   {
+    id: "proyecto-investiflow",
+    index: "03.1",
+    eyebrow: "Trabajo de Grado · IA",
     title: "InvestiFlow",
     description:
-      "Plataforma de gestión de investigación académica asistida por IA: proyectos, fases, tablero Kanban, editor documental y asistente contextual para redactar y citar.",
-    image: "/img/projects/investiflow.webp",
-    secondaryImage: "/img/projects/investiflow-board.webp",
-    badge: "Trabajo de Grado · IA",
-    featured: true,
-    colSpan: "lg:col-span-3",
-    url: "https://investi-flow.netlify.app",
-    technologies: ["Vue", "TypeScript", "FastAPI", "PostgreSQL"],
+      "Plataforma integral para gestionar proyectos de investigación académica con tablero Kanban por fases, editor documental paginado y asistencia contextual con Gemini y pgvector.",
+    technologies: ["Vue", "TypeScript", "FastAPI", "PostgreSQL", "Gemini", "Docker"],
+    trackHeight: "640vh",
+    ctaHeading: "Explora InvestiFlow en producción",
+    ctaNote: "Vue 3 · TypeScript · FastAPI · PostgreSQL + pgvector",
+    nextHref: "#proyecto-zombie-game",
+    nextLabel: "Siguiente: Zombie Game ↓",
+    cta: {
+      label: "Visitar InvestiFlow",
+      href: "https://investi-flow.netlify.app",
+      external: true,
+    },
+    slides: [
+      {
+        src: investiflowDashboard,
+        alt: "Dashboard principal de InvestiFlow con métricas y proyectos de investigación",
+        title: "Panel de Proyectos",
+        tag: "Dashboard · Métricas",
+        summary:
+          "Vista general de proyectos académicos activos y en planificación, búsqueda global y resumen de avance junto al asistente Lexi.",
+        highlights: [
+          "Contadores en tiempo real de proyectos totales, activos y con asistencia IA.",
+          "Filtrado por estado, proyectos archivados y creación rápida.",
+          "Autenticación JWT con refresco automático de sesión.",
+        ],
+      },
+      {
+        src: investiflowBoard,
+        alt: "Tablero Kanban de InvestiFlow organizado por fases de investigación",
+        title: "Tablero Kanban por Fases",
+        tag: "Gestión · Drag & Drop",
+        summary:
+          "Organización metodológica en columnas configurables por color y orden para seguir cada etapa desde la revisión sistemática hasta la validación.",
+        highlights: [
+          "Fases personalizadas con conteo de actividades y fechas programadas.",
+          "Adjuntos por proyecto, fase o tarea con extracción automática.",
+          "Acceso directo al chat contextual de Lexi y gestión de entregas.",
+        ],
+      },
+      {
+        src: investiflowEditor,
+        alt: "Editor documental paginado de InvestiFlow con sugerencias IA y panel de bibliografía",
+        title: "Editor Documental & Bibliografía",
+        tag: "TipTap · Citas APA 7",
+        summary:
+          "Editor académico paginado con barra de formato, botón de sugerencias generativas y panel lateral de fuentes bibliográficas vinculadas al proyecto.",
+        highlights: [
+          "Extracción de documentos .docx del servidor a páginas editables.",
+          "Generación de citas y búsqueda de fuentes académicas con IA.",
+          "Autoguardado local y sincronización directa contra FastAPI.",
+        ],
+      },
+      {
+        src: investiflowChat,
+        alt: "Chat con Lexi en InvestiFlow mostrando historial de conversaciones y respuesta contextual",
+        title: "Asistente Contextual Lexi",
+        tag: "Gemini · RAG pgvector",
+        summary:
+          "Conversaciones persistentes donde Lexi conoce las fases, tareas y documentos indexados del proyecto para orientar decisiones metodológicas.",
+        highlights: [
+          "Historial multi-conversación persistido en PostgreSQL.",
+          "Recuperación semántica sobre adjuntos indexados con pgvector.",
+          "Respuestas estructuradas alineadas al estado real del tablero.",
+        ],
+      },
+    ],
   },
   {
+    id: "proyecto-zombie-game",
+    index: "03.2",
+    eyebrow: "IA Multimodal",
     title: "Zombie Game",
     description:
-      "Aventura interactiva de supervivencia que orquesta en tiempo real generación de historia, ilustración de escenarios y narración de voz con Gemini y Google TTS.",
-    image: "/img/projects/zombie-game.webp",
-    secondaryImage: "/img/projects/zombie-game-start.webp",
-    badge: "IA Multimodal",
-    featured: true,
-    colSpan: "lg:col-span-3",
-    url: "https://github.com/jhobahego/zombie-game",
+      "Aventura interactiva de supervivencia que orquesta en tiempo real generación narrativa, ilustración pixel-art de cada escena y narración de voz con Gemini y Google TTS.",
     technologies: ["Next.js", "React", "TypeScript", "Gemini"],
+    trackHeight: "520vh",
+    ctaHeading: "Revisa la arquitectura multimodal",
+    ctaNote: "Next.js · Vercel AI SDK · Gemini · Google Cloud TTS",
+    nextHref: "#proyecto-typermaster",
+    nextLabel: "Siguiente: TyperMaster ↓",
+    cta: {
+      label: "Ver código en GitHub",
+      href: "https://github.com/jhobahego/zombie-game",
+      external: true,
+    },
+    slides: [
+      {
+        src: zombieStart,
+        alt: "Pantalla inicial de Zombie Survival con botón Comenzar Aventura",
+        title: "Inicio de Supervivencia",
+        tag: "Next.js · App Router",
+        summary:
+          "Pantalla de entrada minimalista que prepara la sesión narrativa y dispara la generación simultánea de historia, escena visual y audio al iniciar.",
+        highlights: [
+          "Interfaz enfocada en atmósfera inmersiva sin fricción previa.",
+          "Orquestación inicial mediante endpoints /api/generate-story, imagen y audio.",
+          "Tipografía e identidad visual retro de supervivencia.",
+        ],
+      },
+      {
+        src: zombieScene1,
+        alt: "Primera escena generada en Zombie Game con ilustración pixel art, narración y barra de entrada",
+        title: "Escena Ilustrada & Voz",
+        tag: "Imagen + Audio TTS",
+        summary:
+          "Cada turno combina texto atmosférico en tiempo real, una ilustración pixel-art generada según el entorno y reproducción automática de voz en español.",
+        highlights: [
+          "Generación visual coherente con el relato mediante Gemini.",
+          "Controles de audio integrados (silencio y detención al interrumpir).",
+          "Entrada libre para describir cualquier acción del jugador.",
+        ],
+      },
+      {
+        src: zombieTurn2,
+        alt: "Segundo turno interactivo de Zombie Game con decisión del jugador y nueva escena ilustrada",
+        title: "Progresión Dinámica por Turnos",
+        tag: "Estado Conversacional",
+        summary:
+          "El modelo mantiene memoria del inventario, el entorno y las decisiones previas para ramificar la historia e ilustrar cada nuevo escenario.",
+        highlights: [
+          "Historial completo de mensajes entre jugador y narrador.",
+          "Nuevas escenas ilustradas acordes a la acción tomada.",
+          "Transición fluida entre audio, carga visual y respuesta.",
+        ],
+      },
+    ],
   },
   {
+    id: "proyecto-typermaster",
+    index: "03.3",
+    eyebrow: "Full-Stack · IA",
     title: "TyperMaster",
     description:
-      "Entrenador de mecanografía con textos generados por IA, historial persistente de puntajes y métricas de velocidad y precisión en tiempo real.",
-    image: "/img/projects/typermaster.webp",
-    secondaryImage: "/img/projects/typermaster-results.webp",
-    badge: "Full-Stack",
-    featured: false,
-    colSpan: "lg:col-span-2",
-    url: "https://jhobadev-typermaster.netlify.app",
-    technologies: ["Vue", "TypeScript", "FastAPI", "PostgreSQL"],
+      "Entrenador de mecanografía con generación dinámica de textos mediante Gemini, configuración de idioma y longitud, cálculo de precisión real e historial persistente en PostgreSQL.",
+    technologies: ["Vue", "TypeScript", "FastAPI", "PostgreSQL", "Gemini"],
+    trackHeight: "640vh",
+    ctaHeading: "Prueba TyperMaster en vivo",
+    ctaNote: "Vue 3 · Pinia · FastAPI · PostgreSQL · Gemini",
+    nextHref: "#proyecto-chatpdf",
+    nextLabel: "Siguiente: ChatPDF ↓",
+    cta: {
+      label: "Abrir TyperMaster",
+      href: "https://jhobadev-typermaster.netlify.app",
+      external: true,
+    },
+    slides: [
+      {
+        src: typerHistory,
+        alt: "Tabla paginada de historial de partidas de TyperMaster con WPM y precisión",
+        title: "Historial & Ranking Persistente",
+        tag: "PostgreSQL · Paginación",
+        summary:
+          "Pantalla principal con acceso directo al entrenamiento y tabla paginada de puntajes históricos almacenados en FastAPI sobre PostgreSQL.",
+        highlights: [
+          "Registro de WPM, precisión aparente, precisión real y fecha.",
+          "Paginación consultada directamente desde la API REST.",
+          "Identificador automático de jugador para pruebas rápidas.",
+        ],
+      },
+      {
+        src: typerSettings,
+        alt: "Modal de configuración de TyperMaster para seleccionar idioma y longitud del texto",
+        title: "Configuración de Reto",
+        tag: "Pinia · URL Sync",
+        summary:
+          "Selector de idioma (inglés o español) y longitud de texto (corto, medio o largo) sincronizado con los parámetros de ruta.",
+        highlights: [
+          "Persistencia de preferencias en el store de Pinia y query params.",
+          "Adaptación del prompt de generación en el backend según dificultad.",
+          "Fallback automático con textos locales ante modo sin conexión.",
+        ],
+      },
+      {
+        src: typerTyping,
+        alt: "Sesión activa de mecanografía en TyperMaster mostrando aciertos en verde y cursor actual",
+        title: "Seguimiento Carácter por Carácter",
+        tag: "Tiempo Real · UX",
+        summary:
+          "Resaltado inmediato de aciertos, errores y posición del cursor mientras el sistema contabiliza pulsaciones totales para medir la precisión real.",
+        highlights: [
+          "Diferenciación visual instantánea entre caracteres válidos y errores.",
+          "Conteo de pulsaciones totales vs. correctas sin penalizar correcciones.",
+          "Textos frescos generados por Gemini al iniciar cada partida.",
+        ],
+      },
+      {
+        src: typerResults,
+        alt: "Pantalla de resultados finales de TyperMaster con WPM, Accuracy, Real Accuracy y palabras",
+        title: "Métricas de Rendimiento",
+        tag: "WPM & Precisión Real",
+        summary:
+          "Resumen inmediato al completar el texto con palabras por minuto, precisión final, precisión real por pulsación y guardado automático en base de datos.",
+        highlights: [
+          "Tarjetas métricas diferenciadas por indicador clave.",
+          "Persistencia automática del resultado al finalizar la prueba.",
+          "Reinicio instantáneo para repetir o volver al historial.",
+        ],
+      },
+    ],
   },
   {
+    id: "proyecto-chatpdf",
+    index: "03.4",
+    eyebrow: "Análisis · Gemini",
     title: "ChatPDF",
     description:
-      "Asistente conversacional para consultar documentos PDF con Gemini. Extracción directa de texto, respuestas en streaming y flujo sin registro.",
-    image: "/img/projects/chat-pdf.webp",
-    secondaryImage: "/img/projects/chat-pdf-landing.webp",
-    badge: "Análisis · Gemini",
-    featured: false,
-    colSpan: "lg:col-span-2",
-    url: "https://jhobadev-chatpdf.netlify.app",
+      "Asistente conversacional sin registro para consultar documentos PDF con Gemini: carga directa en el navegador, extracción de texto y respuestas en streaming por SSE.",
     technologies: ["Astro", "Svelte", "TypeScript", "Gemini"],
+    trackHeight: "520vh",
+    ctaHeading: "Consulta ChatPDF en línea",
+    ctaNote: "Astro · Svelte · Server-Sent Events · Gemini",
+    nextHref: "#proyecto-todo-app",
+    nextLabel: "Siguiente: Todo App TS ↓",
+    cta: {
+      label: "Abrir ChatPDF",
+      href: "https://jhobadev-chatpdf.netlify.app",
+      external: true,
+    },
+    slides: [
+      {
+        src: chatPdfLanding,
+        alt: "Página de inicio de ChatPDF destacando uso sin registro ni configuración previa",
+        title: "Acceso Directo Sin Registro",
+        tag: "Astro · Landing",
+        summary:
+          "Página principal enfocada en velocidad y privacidad: entrar, subir el archivo y empezar a consultar sin formularios ni cuentas.",
+        highlights: [
+          "Renderizado estático ligero con Astro y Tailwind CSS.",
+          "Propuesta de valor clara orientada a estudio e investigación.",
+          "Transición inmediata hacia el flujo interactivo de carga.",
+        ],
+      },
+      {
+        src: chatPdfUpload,
+        alt: "Zona de carga drag and drop de ChatPDF para subir documentos PDF",
+        title: "Carga Drag & Drop",
+        tag: "Svelte · Upload API",
+        summary:
+          "Componente reactivo en Svelte que valida el PDF, gestiona el estado de procesamiento y prepara el texto extraído para consulta inmediata.",
+        highlights: [
+          "Arrastrar y soltar archivos PDF con validación de formato.",
+          "Máquina de estados clara (inicial, carga, chat y error).",
+          "Arquitectura híbrida Astro + islas interactivas de Svelte.",
+        ],
+      },
+      {
+        src: chatPdfChat,
+        alt: "Vista de chat de ChatPDF con miniatura del documento y respuesta en streaming de Gemini",
+        title: "Consultas en Streaming (SSE)",
+        tag: "EventSource · Markdown",
+        summary:
+          "Interfaz conversacional con vista previa del documento y respuestas emitidas token a token mediante Server-Sent Events sobre el contenido del PDF.",
+        highlights: [
+          "Streaming en tiempo real con EventSource contra /api/ask.",
+          "Renderizado limpio en Markdown con listas y énfasis.",
+          "Opción instantánea para cambiar de documento en cualquier momento.",
+        ],
+      },
+    ],
   },
   {
+    id: "proyecto-todo-app",
+    index: "03.5",
+    eyebrow: "Full-Stack · TypeScript",
     title: "Todo App TS",
     description:
-      "Gestor de tareas con autenticación, filtros por estado y persistencia real. Construida con React, TypeScript y Tailwind sobre una API REST en FastAPI.",
-    image: "/img/projects/todo-app.webp",
-    badge: "TypeScript",
-    featured: false,
-    colSpan: "md:col-span-2 lg:col-span-2",
-    url: "https://jhobadev-todo-app-ts.netlify.app",
-    technologies: ["React", "TypeScript", "Tailwind"],
+      "Gestor de tareas tipado de extremo a extremo con autenticación JWT, creación instantánea, filtros por estado y persistencia real sobre FastAPI y PostgreSQL.",
+    technologies: ["React", "TypeScript", "Tailwind", "FastAPI", "PostgreSQL"],
+    trackHeight: "520vh",
+    ctaHeading: "Prueba Todo App TS",
+    ctaNote: "React · TypeScript · FastAPI · PostgreSQL · JWT",
+    nextHref: "#contact",
+    nextLabel: "Ir a Contacto ↓",
+    cta: {
+      label: "Abrir Todo App TS",
+      href: "https://jhobadev-todo-app-ts.netlify.app",
+      external: true,
+    },
+    slides: [
+      {
+        src: todoAuth,
+        alt: "Modal de inicio de sesión y registro en Todo App TS",
+        title: "Autenticación JWT",
+        tag: "FastAPI · Auth",
+        summary:
+          "Flujo integrado de inicio de sesión y registro con validación de usuario, almacenamiento seguro de token y notificaciones instantáneas.",
+        highlights: [
+          "Cambio directo entre inicio de sesión y registro en el modal.",
+          "Autenticación respaldada por FastAPI y hashing con bcrypt.",
+          "Aislamiento de tareas por usuario autenticado.",
+        ],
+      },
+      {
+        src: todoList,
+        alt: "Lista principal de tareas en Todo App TS mostrando pendientes y completadas",
+        title: "Gestión Completa de Tareas",
+        tag: "React · TypeScript",
+        summary:
+          "Creación rápida desde teclado, marcado de completado con sincronización en base de datos, eliminación individual y conteo en tiempo real.",
+        highlights: [
+          "Contratos estrictos en TypeScript entre hooks y servicios Axios.",
+          "Actualización optimista y feedback visual con Sonner.",
+          "Cierre de sesión limpio desde la cabecera superior.",
+        ],
+      },
+      {
+        src: todoFilters,
+        alt: "Vista filtrada por tareas activas en Todo App TS",
+        title: "Filtros por Estado",
+        tag: "Estado Reactivo",
+        summary:
+          "Segmentación inmediata entre todas las tareas, pendientes activas y completadas, junto con limpieza masiva de tareas finalizadas.",
+        highlights: [
+          "Filtros todos, activos y completados sin recarga.",
+          "Botón de limpieza para depurar tareas ya cerradas.",
+          "Arquitectura modular con hooks personalizados (useTodos, useFilters).",
+        ],
+      },
+    ],
   },
 ];
 ---
@@ -238,7 +527,7 @@ const projects = [
       }}
     />
 
-    <section id="projects" class="relative px-5 py-28 sm:px-8">
+    <section id="projects" class="relative px-5 pb-14 pt-28 sm:px-8">
       <div class="mx-auto max-w-6xl">
         <div class="mx-auto max-w-2xl text-center">
           <p class="kicker justify-center">03 — Proyectos</p>
@@ -248,21 +537,77 @@ const projects = [
             Sistemas en <span class="text-gradient">producción</span>
           </h2>
           <p class="mt-4 text-sm leading-relaxed text-slate-400 sm:text-base">
-            Aplicaciones que integran arquitecturas backend, interfaces
-            reactivas, bases de datos e inteligencia artificial. Pasa el cursor
-            sobre cada tarjeta para descubrir su vista secundaria.
+            Cada sistema se introduce con su propio recorrido animado por scroll
+            para mostrar arquitectura, flujos reales e integración de IA. Elige un
+            proyecto para saltar directo o sigue bajando para recorrer los cinco.
           </p>
         </div>
 
-        <div class="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+        <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {
-            projects.map(({ colSpan, ...project }) => (
-              <ProjectCard {...project} class={colSpan} />
+            projectStages.map((project) => (
+              <a
+                href={`#${project.id}`}
+                class="project-reveal group flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-md transition duration-300 hover:-translate-y-1 hover:border-purple-400/40 hover:bg-white/[0.05]"
+              >
+                <div>
+                  <div class="flex items-center justify-between gap-2 font-mono text-[11px] text-cyan-300">
+                    <span>{project.index}</span>
+                    <span class="rounded-full border border-purple-400/25 bg-purple-500/10 px-2.5 py-0.5 text-[10px] text-purple-200">
+                      {project.slides.length} capturas
+                    </span>
+                  </div>
+                  <h3 class="mt-3 font-display text-lg font-bold tracking-[-0.02em] text-white group-hover:text-cyan-200">
+                    {project.title}
+                  </h3>
+                  <p class="mt-1 font-mono text-[11px] text-slate-400">
+                    {project.eyebrow}
+                  </p>
+                </div>
+
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/[0.06]">
+                  <div class="flex items-center gap-1.5">
+                    {project.technologies.slice(0, 4).map((tech) => (
+                      <span
+                        class="inline-flex h-6 w-6 items-center justify-center rounded-md border border-white/10 bg-white/[0.04]"
+                        title={tech}
+                      >
+                        <TechIcon name={tech} class="h-3.5 w-3.5" />
+                      </span>
+                    ))}
+                  </div>
+                  <span class="font-mono text-[11px] text-cyan-300 transition-transform duration-300 group-hover:translate-y-0.5">
+                    Recorrer ↓
+                  </span>
+                </div>
+              </a>
             ))
           }
         </div>
       </div>
     </section>
+
+    {
+      projectStages.map((project) => (
+        <ScrollZoomStage
+          id={project.id}
+          index={project.index}
+          eyebrow={project.eyebrow}
+          title={project.title}
+          description={project.description}
+          slides={project.slides}
+          trackHeight={project.trackHeight}
+          variant="landscape"
+          headingLevel="h3"
+          technologies={project.technologies}
+          ctaHeading={project.ctaHeading}
+          ctaNote={project.ctaNote}
+          nextHref={project.nextHref}
+          nextLabel={project.nextLabel}
+          cta={project.cta}
+        />
+      ))
+    }
 
     <section id="contact" class="relative px-5 pb-24 pt-10 sm:px-8">
       <div class="mx-auto max-w-6xl">

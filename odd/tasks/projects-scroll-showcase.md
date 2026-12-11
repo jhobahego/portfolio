@@ -44,22 +44,31 @@ Verdict: Existing images are **not sufficient** for per-project scroll-driven sh
   - Acceptance: Every project has 3–4 sharp, unclipped `1600x900` captures in `src/assets/portfolio/projects/` with realistic content; temporary containers/processes stopped.
   - Risk tier: Medium (local Docker/dev processes only; no production or remote changes).
   - Evidence: Captured and visually verified 17 `1600x900` PNG files in `src/assets/portfolio/projects/` (4 InvestiFlow, 3 Zombie Game, 4 TyperMaster, 3 ChatPDF, 3 Todo App TS); `docker ps` empty and temporary servers stopped.
-- [ ] **T2** *(Route: delegated writer if quota available, else documented fallback)* Parameterize `ScrollZoomStage.astro` and `src/styles/scroll-animations.css` to support project showcases (nested heading level `h2`/`h3`, optional `technologies` badges via `TechIcon`, custom `ctaHeading` / `ctaNote`, and clean scroll-anchor offset) while keeping `#historia` and `#trabajo` intact.
+- [x] **T2** *(Route: delegated writer attempted -> documented inline fallback after 429 `RESOURCE_EXHAUSTED`)* Parameterize `ScrollZoomStage.astro` to support project showcases (nested heading level `h2`/`h3`, optional `technologies` badges via `TechIcon`, custom `ctaHeading` / `ctaNote`, optional `nextHref`/`nextLabel`, and 3-slide overlap tuning) while keeping `#historia` and `#trabajo` intact.
   - Acceptance: `ScrollZoomStage.astro` handles both existing sections and project sections without duplicated keyframes or layout code.
   - Risk tier: Medium.
-- [ ] **T3** *(Route: delegated writer + headless Chrome verification)* Wire the `#projects` section header with quick-jump project links and 5 `ScrollZoomStage` project showcases in `src/pages/index.astro`, run `npm run build` and headless Chrome CDP checks (forward/reverse scroll, anchor navigation, Lightbox, mobile layout, zero console errors), and record work-unit commits.
+- [x] **T3** *(Route: inline fallback after 429 `RESOURCE_EXHAUSTED` + headless Chrome verification)* Wire the `#projects` section header with quick-jump project links and 5 `ScrollZoomStage` project showcases in `src/pages/index.astro`, run `npm run build` and headless Chrome CDP checks (forward/reverse scroll, anchor navigation, Lightbox, mobile layout, zero console errors), and record work-unit commits.
   - Acceptance: `npm run build` exits 0; all 5 project stages animate symmetrically forward/reverse, Lightbox opens every project capture, mobile has zero horizontal overflow.
   - Risk tier: Medium.
 
 ## Verification Evidence
 
-- **T1**: 17 PNG files (`1600x900`) verified via Python Pillow + visual readback in `src/assets/portfolio/projects/`:
+- **T1** (commit `df51b10`, `feat(assets): capture 17 project screenshots for scroll showcases`): 17 PNG files (`1600x900`) verified via Python Pillow + visual readback in `src/assets/portfolio/projects/`:
   - `investiflow-{dashboard,board,editor,chat}.png` (Docker `pgvector/pgvector:pg16` + `staging-api:latest` + Vite)
   - `zombie-game-{start,scene-1,turn-2}.png` (Next.js + Gemini story/image/TTS)
   - `typermaster-{history,settings,typing,results}.png` (Docker `postgres:16-alpine` + FastAPI + Gemini + Vue)
   - `chat-pdf-{landing,upload,chat}.png` (Astro + Svelte + Gemini SSE, Astro dev toolbar hidden)
   - `todo-app-{auth,list,filters}.png` (Docker `postgres:16-alpine` + FastAPI + React/TS)
+- **T2 & T3** (`npm run build`): exited 0 (`1 page(s) built in 18.42s`, `55/55` optimized images).
+- **Headless Chrome CDP verification (`1440x900` desktop & `430x932` mobile on `dist/`)**:
+  - `CSS.supports('animation-timeline: view()') === true`.
+  - `#projects` quick-jump cards: all 5 cards reach `opacity: 1`.
+  - All 7 `ScrollZoomStage` tracks (`#historia`, `#trabajo`, `#proyecto-investiflow`, `#proyecto-zombie-game`, `#proyecto-typermaster`, `#proyecto-chatpdf`, `#proyecto-todo-app`): `introOp=1.00`, `reverseIntroOp=1.00`, all slides reach peak `opacity > 0.90`, `ctaMaxOp=1.00`.
+  - Lightbox on `#proyecto-investiflow` slide 0: `open: true`, `counter: '10 / 26'`, `title: 'Panel de Proyectos'`, `naturalWidth: 1600`.
+  - Anchor jump `#projects a[href="#proyecto-chatpdf"]`: lands at `intro opacity: 1`.
+  - Mobile (`430x932`): `scrollWidth: 430 === innerWidth: 430` (zero horizontal overflow).
+  - Console/page errors: `0`.
 
 ## Next Step
 
-Execute **T2**: parameterize `ScrollZoomStage.astro` and `src/styles/scroll-animations.css` for project showcases.
+Review visually in `npm run dev` / `npm run preview` and push/merge `feat/portfolio-redesign` when ready.
